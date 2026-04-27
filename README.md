@@ -1,57 +1,57 @@
 # SalvaCopia 📋
 
-Un gestore della cronologia degli appunti (Clipboard Manager) "local-first" costruito con Electron e Vite. Gira silenziosamente in background e salva l'intera cronologia dei tuoi appunti (Testo, Link, Codice, HTML e Immagini) in modo sicuro in un database SQLite locale.
+A "local-first" clipboard manager built with Electron and Vite. It runs silently in the background and securely saves your entire clipboard history (Text, Links, Code, HTML, and Images) to a local SQLite database.
 
-## 🚀 Funzionalità
-- **Cattura Tutto:** Salva automaticamente testo semplice, frammenti di codice, link, HTML e file di immagine direttamente negli appunti.
-- **Ricerca Istantanea (Full-Text):** Sfrutta la potenza di SQLite FTS5 per ritrovare frammenti tra migliaia di elementi in millisecondi.
-- **Deduplicazione Intelligente:** Riconosce i contenuti identici e non li duplica, aggiornandone semplicemente l'orario di utilizzo.
-- **Fissa & Preferiti:** Blocca in alto (`Pin`) gli elementi che usi più spesso o marcali come preferiti (`Favorite`).
-- **Interfaccia Premium:** Design moderno in stile Dark Glassmorphism, completamente responsivo.
-- **Integrazione Nativa Windows:** Si nasconde nella System Tray, supporta la scorciatoia globale `Ctrl+Shift+V` e ri-copia i dati nel sistema operativo con un click.
-- **Esportazione:** Puoi esportare in qualsiasi momento la tua cronologia in JSON o CSV.
+## 🚀 Features
+- **Capture Everything:** Automatically saves plain text, code snippets, links, HTML, and image files directly from your clipboard.
+- **Instant Search (Full-Text):** Leverages the power of SQLite FTS5 to find snippets among thousands of items in milliseconds.
+- **Smart Deduplication:** Recognizes identical content and prevents duplicates by simply updating its usage timestamp.
+- **Pin & Favorites:** Pin (`📌`) the items you use most frequently or mark them as favorites (`❤️`).
+- **Premium UI:** Modern Dark Glassmorphism design, fully responsive and fluid.
+- **Native Windows Integration:** Hides in the System Tray, supports the global shortcut `Ctrl+Shift+V`, and copies data back to the OS with a single click.
+- **Export:** Export your history to JSON or CSV at any time.
 
 ## 💻 Tech Stack
-- **Electron + Vite** (`electron-vite`) per un'architettura robusta e modulare.
-- **Vanilla JS + CSS:** Nessun framework frontend (React/Vue/ecc.) per garantire la massima leggerezza e velocità all'avvio.
-- **SQLite:** Motore di database locale tramite `sqlite` + `sqlite3`.
+- **Electron + Vite** (`electron-vite`) for a robust and modular architecture.
+- **Vanilla JS + CSS:** No frontend frameworks (React/Vue/etc.) to ensure maximum lightness and fast startup times.
+- **SQLite:** Local database engine via the `sqlite` and `sqlite3` packages.
 
-## 🛠️ Come iniziare
+## 🛠️ Getting Started
 
-### Prerequisiti
-- [Node.js](https://nodejs.org/) (Versione 20+ consigliata)
+### Prerequisites
+- [Node.js](https://nodejs.org/) (Version 20+ recommended)
 - Git
 
-### Installazione
+### Installation
 
-1. Clona questo repository:
+1. Clone this repository:
    ```bash
-   git clone https://github.com/tuo-username/salvacopia.git
+   git clone https://github.com/your-username/salvacopia.git
    cd salvacopia
    ```
 
-2. Installa le dipendenze:
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Avvia il server di sviluppo:
+3. Start the development server:
    ```bash
    npm run dev
    ```
 
-### 📦 Build (Creare l'eseguibile Windows)
-Per creare il file di installazione standalone `.exe` (NSIS) per Windows:
+### 📦 Build (Create Windows Executable)
+To create a standalone `.exe` setup file (NSIS) for Windows:
 
 ```bash
 npm run package
 ```
 
-Troverai il file di setup generato all'interno della cartella `dist/`.
+You will find the generated setup file inside the `dist/` folder.
 
-## 🔒 Privacy & Sicurezza
-SalvaCopia è progettato con l'architettura `local-first` in mente. 
-Nessun dato del tuo clipboard lascia mai il tuo computer. Il database SQLite viene salvato esclusivamente in locale nella directory `AppData` del tuo utente Windows. Il file `.gitignore` è configurato per impedire il commit accidentale del database della cronologia (`*.db`) per mantenere i tuoi appunti al sicuro.
+## 🔒 Privacy & Security
+SalvaCopia is built with a strictly `local-first` architecture.
+None of your clipboard data ever leaves your computer. The SQLite database is saved exclusively locally in your Windows `AppData` directory. The `.gitignore` file is configured to prevent accidental commits of your history database (`*.db`) to keep your private clipboard items secure.
 
 ---
-*Progettato come utility di produttività permanente per Windows.*
+*Designed as a permanent productivity utility for Windows.*
