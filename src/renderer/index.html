@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalvaCopia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-logo">
+        <span class="titlebar-icon">📋</span>
+        <span class="titlebar-title">SalvaCopia</span>
+      </div>
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn titlebar-btn--minimize" id="btn-minimize" title="Minimizza">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="titlebar-btn titlebar-btn--maximize" id="btn-maximize" title="Massimizza">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button class="titlebar-btn titlebar-btn--close" id="btn-close" title="Chiudi">
+        <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <section class="search-section" id="search-section">
+    <div class="search-wrapper">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="text" class="search-input" id="search-input" placeholder="Cerca nella cronologia..." autocomplete="off" spellcheck="false">
+      <button class="search-clear" id="search-clear" title="Cancella ricerca" style="display:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Type Filters -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">
+        <span class="filter-icon">📦</span> Tutti
+      </button>
+      <button class="filter-btn" data-filter="text">
+        <span class="filter-icon">📝</span> Testo
+      </button>
+      <button class="filter-btn" data-filter="code">
+        <span class="filter-icon">💻</span> Codice
+      </button>
+      <button class="filter-btn" data-filter="link">
+        <span class="filter-icon">🔗</span> Link
+      </button>
+      <button class="filter-btn" data-filter="image">
+        <span class="filter-icon">🖼️</span> Immagini
+      </button>
+      <button class="filter-btn" data-filter="html">
+        <span class="filter-icon">🌐</span> HTML
+      </button>
+      <button class="filter-btn" data-filter="pinned">
+        <span class="filter-icon">📌</span> Fissati
+      </button>
+      <button class="filter-btn" data-filter="favorite">
+        <span class="filter-icon">❤️</span> Preferiti
+      </button>
+    </div>
+  </section>
+
+  <!-- Clipboard Items List -->
+  <main class="clipboard-list" id="clipboard-list">
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">📋</div>
+      <h2 class="empty-title">Nessun elemento</h2>
+      <p class="empty-desc">Copia qualcosa negli appunti e apparirà qui automaticamente.</p>
+    </div>
+    <!-- Items will be rendered here -->
+  </main>
+
+  <!-- Detail Panel (overlay) -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-header">
+        <h3 class="detail-title" id="detail-title">Dettaglio</h3>
+        <button class="detail-close" id="detail-close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="detail-meta" id="detail-meta"></div>
+      <div class="detail-content" id="detail-content"></div>
+      <div class="detail-actions" id="detail-actions">
+        <button class="detail-action-btn" id="detail-copy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          Copia
+        </button>
+        <button class="detail-action-btn" id="detail-pin">📌 Fissa</button>
+        <button class="detail-action-btn" id="detail-fav">❤️ Preferito</button>
+        <button class="detail-action-btn detail-action-btn--danger" id="detail-delete">🗑️ Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div class="context-menu" id="context-menu" style="display:none;">
+    <button class="context-item" data-action="copy">📋 Copia</button>
+    <button class="context-item" data-action="pin">📌 Fissa / Sfissa</button>
+    <button class="context-item" data-action="favorite">❤️ Preferito</button>
+    <div class="context-separator"></div>
+    <button class="context-item context-item--danger" data-action="delete">🗑️ Elimina</button>
+  </div>
+
+  <!-- Stats Bar -->
+  <footer class="stats-bar" id="stats-bar">
+    <div class="stats-left">
+      <span class="stats-item" id="stats-count">0 elementi</span>
+      <span class="stats-separator">•</span>
+      <span class="stats-item" id="stats-size">0 B</span>
+    </div>
+    <div class="stats-right">
+      <button class="stats-btn" id="stats-export" title="Esporta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+      <div class="stats-status" id="stats-status">
+        <span class="status-dot status-dot--active" id="status-dot"></span>
+        <span id="status-text">Attivo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./src/app.js" type="module"></script>
+</body>
+</html>

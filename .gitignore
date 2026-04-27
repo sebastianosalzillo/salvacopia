@@ -1,0 +1,28 @@
+node_modules
+dist
+out
+build
+release
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# SQLite Database - IMPORTANT: Never commit the personal clipboard database
+*.db
+*.db-shm
+*.db-wal
+clipboard_images/
+
+# Vite / Electron
+.vite/
+*.local
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
